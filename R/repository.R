@@ -611,8 +611,9 @@ write_VIEWS <- function(reposRootPath, fields = NULL,
 
         ## Use code from tools to build a matrix of package info
         pkg.dir <- file.path(reposRootPath, reposInfo[, os])
-        if(grepl(os, pattern="mac.*.binary")) os = "mac.binary"
-        if(grepl(os, pattern="win.binary")) os = "win.binary"
+        if(grepl(os, pattern="^mac\\.binary")) os <- "mac.binary"
+        if(grepl(os, pattern="^macos\\.binary")) os <- "other.binary"
+        if(grepl(os, pattern="win.binary")) os <- "win.binary"
         db <- tools:::.build_repository_package_db(pkg.dir, fields, os, verbose)
         ## Turn 'db' into a matrix with 1 row per package
         if (length(db) != 0L) {
@@ -657,6 +658,7 @@ write_VIEWS <- function(reposRootPath, fields = NULL,
                           'mac.binary.sonoma-arm64'=,
                           'mac.binary.mavericks'=,
                           'mac.binary.el-capitan'=".tgz",
+                          'macos.binary.arm64'="_R_macos-arm64.tar.xz",
                           stop("unknown type"))
             paste(cPath, "/", pkgs, "_", vers, ext, sep="")
         }
