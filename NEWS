@@ -1,3 +1,10 @@
+CHANGES IN VERSION 1.83.1
+-------------------------
+
+ENHANCEMENT
+
+    o (1.83.1) Add support for R 4.7 macos arm64 binaries
+
 CHANGES IN VERSION 1.77.2
 -------------------------
 
